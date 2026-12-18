@@ -1,0 +1,14 @@
+
+import type { Book } from "../types/Book";
+
+export async function getBooks(): Promise<Book[]> {
+    const response = await fetch("/data/books.json");
+
+    if (!response.ok) {
+        throw new Error("Failed to load books");
+    }
+
+    const books: Book[] = await response.json();
+
+    return books;
+}

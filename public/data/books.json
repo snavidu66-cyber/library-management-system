@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "Kingdom of the Wicked",
+    "author": "Derek Landy",
+    "category": "Fantasy",
+    "isbn": "9780007257034",
+    "year": 2012,
+    "available": true
+  },
+  {
+    "id": 2,
+    "title": "The Lightning Thief",
+    "author": "Rick Riordan",
+    "category": "Fantasy",
+    "isbn": "9780786838653",
+    "year": 2005,
+    "available": true
+  },
+  {
+    "id": 3,
+    "title": "The Sea of Monsters",
+    "author": "Rick Riordan",
+    "category": "Fantasy",
+    "isbn": "9780786856862",
+    "year": 2006,
+    "available": true
+  },
+  {
+    "id": 4,
+    "title": "The Titan's Curse",
+    "author": "Rick Riordan",
+    "category": "Fantasy",
+    "isbn": "9781423101451",
+    "year": 2007,
+    "available": true
+  },
+  {
+    "id": 5,
+    "title": "The Battle of the Labyrinth",
+    "author": "Rick Riordan",
+    "category": "Fantasy",
+    "isbn": "9781423101499",
+    "year": 2008,
+    "available": true
+  },
+  {
+    "id": 6,
+    "title": "The Last Olympian",
+    "author": "Rick Riordan",
+    "category": "Fantasy",
+    "isbn": "9781423101505",
+    "year": 2009,
+    "available": false
+  },
+  {
+    "id": 7,
+    "title": "Skulduggery Pleasant",
+    "author": "Derek Landy",
+    "category": "Fantasy",
+    "isbn": "9780061240882",
+    "year": 2007,
+    "available": true
+  },
+  {
+    "id": 8,
+    "title": "Playing with Fire",
+    "author": "Derek Landy",
+    "category": "Fantasy",
+    "isbn": "9780061240905",
+    "year": 2008,
+    "available": true
+  },
+  {
+    "id": 9,
+    "title": "The Faceless Ones",
+    "author": "Derek Landy",
+    "category": "Fantasy",
+    "isbn": "9780061240912",
+    "year": 2009,
+    "available": true
+  },
+  {
+    "id": 10,
+    "title": "Dark Days",
+    "author": "Derek Landy",
+    "category": "Fantasy",
+    "isbn": "9780061240929",
+    "year": 2010,
+    "available": true
+  }
+]
