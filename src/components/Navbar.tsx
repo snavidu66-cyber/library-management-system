@@ -1,6 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { logout } from "../services/authService";
 
 function Navbar() {
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout();
+        navigate("/login");
+    }
+
     return (
         <nav>
             <h2>Library Management System</h2>
@@ -11,6 +19,8 @@ function Navbar() {
                 <Link to="/books">Books</Link>
                 {" | "}
                 <Link to="/borrowed">Borrowed Books</Link>
+                {" | "}
+                <button onClick={handleLogout}>Logout</button>
             </div>
         </nav>
     );
