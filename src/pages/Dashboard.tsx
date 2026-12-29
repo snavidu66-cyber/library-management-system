@@ -1,8 +1,17 @@
-
 import { useLibraryStore } from "../store/libraryStore";
 
 function Dashboard() {
     const books = useLibraryStore((state) => state.books);
+    const loading = useLibraryStore((state) => state.loading);
+    const error = useLibraryStore((state) => state.error);
+
+    if (loading) {
+        return <p>Loading dashboard...</p>;
+    }
+
+    if (error) {
+        return <p>Error loading dashboard: {error}</p>;
+    }
 
     const totalBooks = books.length;
 
@@ -19,6 +28,10 @@ function Dashboard() {
             <h1>Library Dashboard</h1>
 
             <p>Welcome to the Library Book Lending System!</p>
+
+            {totalBooks === 0 && (
+                <p>No books have been added to the library yet.</p>
+            )}
 
             <div>
                 <h3>Total Books</h3>

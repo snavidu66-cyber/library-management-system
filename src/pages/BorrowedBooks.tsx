@@ -2,7 +2,17 @@ import { useLibraryStore } from "../store/libraryStore";
 
 function BorrowedBooks() {
     const books = useLibraryStore((state) => state.books);
+    const loading = useLibraryStore((state) => state.loading);
+    const error = useLibraryStore((state) => state.error);
     const returnBook = useLibraryStore((state) => state.returnBook);
+
+    if (loading) {
+        return <p>Loading borrowed books...</p>;
+    }
+
+    if (error) {
+        return <p>Error loading borrowed books: {error}</p>;
+    }
 
     const borrowedBooks = books.filter(
         (book) => !book.available

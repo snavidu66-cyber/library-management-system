@@ -10,7 +10,7 @@ function Navbar() {
     }
 
     return (
-        <nav>
+        <nav aria-label="Main navigation">
             <h2>Library Management System</h2>
 
             <div>
@@ -20,7 +20,13 @@ function Navbar() {
                 {" | "}
                 <Link to="/borrowed">Borrowed Books</Link>
                 {" | "}
-                <button onClick={handleLogout}>Logout</button>
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    aria-label="Log out of your account"
+                >
+                    Logout
+                </button>
             </div>
         </nav>
     );

@@ -1,5 +1,6 @@
 import BookForm from "../components/BookForm";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useLibraryStore } from "../store/libraryStore";
 import type { Book } from "../types/Book";
 
@@ -8,6 +9,21 @@ function Books() {
   const loading = useLibraryStore((state) => state.loading);
   const error = useLibraryStore((state) => state.error);
   const addBook = useLibraryStore((state) => state.addBook);
+  function handleAddBook(book: Book): boolean {
+    const newIsbn = book.isbn.replace(/[-\s]/g, "");
+
+    const alreadyExists = books.some(
+      (existingBook) =>
+        existingBook.isbn.replace(/[-\s]/g, "") === newIsbn
+    );
+
+    if (alreadyExists) {
+      return false;
+    }
+
+    addBook(book);
+    return true;
+  }
   const updateBook = useLibraryStore((state) => state.updateBook);
   const deleteBook = useLibraryStore((state) => state.deleteBook);
   const borrowBook = useLibraryStore((state) => state.borrowBook);
@@ -40,7 +56,53 @@ function Books() {
 
     if (!editingBook) return;
 
-    updateBook(editingBook);
+    if (
+      !editingBook.title.trim() ||
+      !editingBook.author.trim() ||
+      !editingBook.category.trim() ||
+      !editingBook.isbn.trim()
+    ) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    const cleanIsbn = editingBook.isbn.replace(/[-\s]/g, "");
+
+    if (!/^(\d{10}|\d{13})$/.test(cleanIsbn)) {
+      alert("ISBN must contain 10 or 13 digits.");
+      return;
+    }
+
+    const duplicateIsbn = books.some(
+      (book) =>
+        book.id !== editingBook.id &&
+        book.isbn.replace(/[-\s]/g, "") === cleanIsbn
+    );
+
+    if (duplicateIsbn) {
+      alert("Another book already uses this ISBN.");
+      return;
+    }
+
+    const currentYear = new Date().getFullYear();
+
+    if (
+      !Number.isInteger(editingBook.year) ||
+      editingBook.year < 1000 ||
+      editingBook.year > currentYear
+    ) {
+      alert("Please enter a valid publication year.");
+      return;
+    }
+
+    updateBook({
+      ...editingBook,
+      title: editingBook.title.trim(),
+      author: editingBook.author.trim(),
+      category: editingBook.category.trim(),
+      isbn: editingBook.isbn.trim()
+    });
+
     setEditingBook(null);
     alert("Book updated successfully!");
   }
@@ -57,15 +119,16 @@ function Books() {
     <div>
       <h1>Library Books</h1>
 
-      <BookForm onAddBook={addBook} />
+      <BookForm onAddBook={handleAddBook} />
 
       {editingBook && (
         <form onSubmit={handleEditSubmit}>
           <h2>Edit Book</h2>
 
           <div>
-            <label>Book Title</label>
+            <label htmlFor="editTitle">Book Title</label>
             <input
+              id="editTitle"
               type="text"
               value={editingBook.title}
               onChange={(e) =>
@@ -79,8 +142,9 @@ function Books() {
           </div>
 
           <div>
-            <label>Author</label>
+            <label htmlFor="editAuthor">Author</label>
             <input
+              id="editAuthor"
               type="text"
               value={editingBook.author}
               onChange={(e) =>
@@ -94,8 +158,9 @@ function Books() {
           </div>
 
           <div>
-            <label>Category</label>
+            <label htmlFor="editCategory">Category</label>
             <input
+              id="editCategory"
               type="text"
               value={editingBook.category}
               onChange={(e) =>
@@ -109,8 +174,9 @@ function Books() {
           </div>
 
           <div>
-            <label>ISBN</label>
+            <label htmlFor="editIsbn">ISBN</label>
             <input
+              id="editIsbn"
               type="text"
               value={editingBook.isbn}
               onChange={(e) =>
@@ -124,8 +190,9 @@ function Books() {
           </div>
 
           <div>
-            <label>Publication Year</label>
+            <label htmlFor="editYear">Publication Year</label>
             <input
+              id="editYear"
               type="number"
               value={editingBook.year}
               onChange={(e) =>
@@ -176,7 +243,11 @@ function Books() {
       <h3>Showing {filteredBooks.length} books</h3>
 
       {filteredBooks.length === 0 ? (
-        <p>No matching books found.</p>
+        books.length === 0 ? (
+          <p>No books are currently available in the library. Add your first book above.</p>
+        ) : (
+          <p>No books match your search or selected filters. Try changing them.</p>
+        )
       ) : (
         <div>
           {filteredBooks.map((book) => (
@@ -189,6 +260,10 @@ function Books() {
               <p>
                 Status: {book.available ? "Available" : "Borrowed"}
               </p>
+
+              <Link to={`/books/${book.id}`} relative="path">
+                View Details
+              </Link>
 
               {book.available ? (
                 <button
@@ -225,7 +300,7 @@ function Books() {
               </button>
 
               <hr />
-                          </div>
+            </div>
           ))}
         </div>
       )}
