@@ -1,9 +1,9 @@
-
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/library-management-system/',
   plugins: [react()],
   test: {
     globals: true,
@@ -11,4 +11,3 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
   },
 })
-
